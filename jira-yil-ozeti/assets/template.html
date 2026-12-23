@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Jira yıl özeti</title>
+<meta name="claude:search" content="Bir kişinin Jira'da tamamladığı işlerden hazırlanan yıl sonu özeti. Renkli, yana kaydırılan ekranlarda toplam iş, çalışılan aylar, en yoğun ay, konular, ritim ve kişiye verilen ünvan görünür. Son ekranda paylaşım görseli vardır. Year in review, yearly recap.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+__FONTS__
+:root{color-scheme:light;--blue:#2438ff;--pink:#ffb8d6;--sun:#ffe04a;--ink:#14122b;--paper:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--blue);color:var(--ink);font:500 17px/1.5 Figtree,system-ui,sans-serif;overflow:hidden}
+h1,h2,.big{font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,7vw,64px)}
+h2{font-size:clamp(28px,5.4vw,48px)}
+p{margin:0;max-width:44ch}
+#deck{display:flex;height:100%;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+#deck:focus-visible{outline:4px solid var(--sun);outline-offset:-4px}
+section{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden auto;padding:28px max(24px,calc(50% - 460px)) 92px;display:flex;flex-direction:column;gap:20px}
+.blue{background:var(--blue);color:#fff}.pink{background:var(--pink)}.sun{background:var(--sun)}.ink{background:var(--ink);color:#fff}
+.fill{flex:1;min-height:220px}
+.mid{justify-content:center}
+.big{font-size:min(270px,max(110px,30vw),105vw/var(--n));line-height:.95;letter-spacing:-.05em}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.months span{padding:12px 2px;text-align:center;border-radius:8px;border:2px solid var(--ink);font-weight:700}
+.months .on{background:var(--ink);color:var(--pink)}
+.city{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(3px,1vw,12px);align-items:end}
+.city div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-weight:700;font-size:14px}
+.city i{display:block;flex:0 1 26px;min-height:4px;margin-top:3px;border-radius:4px;background:var(--c,#fff);position:relative}
+.city i::after{content:"";position:absolute;left:14%;top:calc(50% - 1.5px);width:46%;height:3px;border-radius:2px;background:var(--ink);opacity:.35}
+.city .top{--c:var(--sun)}
+.city b{font-weight:700}
+.bars{display:grid;gap:16px}
+.bars div{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:19px}
+.bars i{display:block;height:34px;border-radius:6px;background:var(--ink);margin-top:4px}
+.bars li:first-child i{background:var(--blue)}
+ul{list-style:none;margin:0;padding:0}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end}
+.week div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-weight:700;font-size:14px}
+.week i{display:block;border-radius:6px;background:var(--blue);margin:4px 0}
+.week .top i{background:var(--pink)}
+.days{display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start;max-height:46vh;overflow:hidden}
+.days i{width:clamp(12px,2.6vw,20px);aspect-ratio:1;border-radius:4px;background:var(--ink)}
+.days i:first-child,.days i:last-child{background:var(--blue)}
+.dial{width:min(300px,70vw);align-self:center}
+.big.span{font-size:min(150px,max(56px,15vw))}
+.ticket{background:var(--sun);color:var(--ink);border-radius:18px;padding:clamp(28px,6vw,60px) clamp(24px,5vw,52px);transform:rotate(-2deg);box-shadow:14px 14px 0 var(--ink);display:grid;gap:24px;-webkit-mask:radial-gradient(circle 18px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 18px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 18px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 18px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.ticket h2{font-size:min(max(32px,7.6vw),70px,96vw/var(--n),1000px/var(--n));overflow-wrap:break-word}
+#share{align-items:center;text-align:center;gap:14px}
+#share img{flex:1 1 0;min-height:260px;max-width:100%;object-fit:contain}
+#share h2{font-size:clamp(24px,4vw,34px)}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+button:disabled{opacity:.6;cursor:default}
+button{font:700 17px Figtree,system-ui,sans-serif;min-height:48px;padding:0 22px;border:0;border-radius:10px;background:var(--ink);color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+nav{position:fixed;inset:auto 0 0;padding:16px max(24px,calc(50% - 460px));display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+nav button{pointer-events:auto;border:2px solid #fff}
+nav button:disabled{visibility:hidden}
+nav span{background:var(--ink);color:#fff;border-radius:99px;padding:4px 14px;font-weight:700;font-size:15px}
+small{font-size:14px}
+@media(max-width:480px){.city,.week{font-size:13px}.city div,.week div{font-size:13px}}
+</style></head><body>
+<div id="deck" tabindex="0"></div>
+<nav><button id="prev" type="button"></button><span id="pos" aria-live="polite"></span><button id="next" type="button"></button></nav>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const TR = D.lang !== 'en';
+const loc = TR ? 'tr' : 'en';
+const fmt = (opts, ...date) => new Date(...date).toLocaleDateString(loc, opts);
+const monthName = (m, style = 'long') => fmt({month: style}, 2026, m, 1);
+const dayName = (d, style = 'long') => fmt({weekday: style}, 2026, 5, 1 + d); // 1 Haziran 2026 pazartesi
+const cap = s => s.charAt(0).toLocaleUpperCase(loc) + s.slice(1);
+const listOf = names => new Intl.ListFormat(loc).format(names);
+const peaks = values => values.flatMap((v, i) => v === Math.max(...values) ? [i] : []);
+
+const active = D.months.filter(Boolean).length;
+const maxMonth = Math.max(...D.months), topMonths = peaks(D.months);
+const maxDay = Math.max(...D.weekdays), topDays = peaks(D.weekdays);
+const months = listOf(topMonths.map(m => cap(monthName(m))));
+const days = listOf(topDays.map(d => cap(dayName(d))));
+const share = n => Math.round(n / D.total * 100);
+const [y, m, d] = D.asOf.split('-').map(Number);
+const period = `${fmt({day: 'numeric', month: 'long'}, D.year, 0, 1)} – ${fmt({day: 'numeric', month: 'long', year: 'numeric'}, y, m - 1, d)}`;
+
+const span = minutes => {
+  const [n, tr, en] = minutes < 90 ? [minutes, 'dakika', 'minute'] : minutes < 2880 ? [Math.round(minutes / 60), 'saat', 'hour'] : [Math.floor(minutes / 1440), 'gün', 'day'];
+  return `${n} ${TR ? tr : n === 1 ? en : `${en}s`}`;
+};
+const dateOf = iso => { const [yy, mm, dd] = iso.split('-').map(Number); return fmt({day: 'numeric', month: 'long', year: 'numeric'}, yy, mm - 1, dd); };
+const L = D.longest, F = D.fastest, C = D.character;
+const nickDay = C && C.day !== null ? cap(dayName(C.day)) : '';
+const nick = !C ? '' : TR
+  ? {morning: `${nickDay ? `${nickDay} sabahı` : 'Sabah'} fırtınası`, afternoon: `${nickDay || 'Öğleden sonra'} fırtınası`, evening: 'Akşam vardiyası', night: 'Gece kuşu'}[C.part] || (nickDay ? `${nickDay} fırtınası` : 'Her saatin insanı')
+  : {morning: `${nickDay ? `${nickDay} morning` : 'Morning'} force`, afternoon: `${nickDay || 'Afternoon'} force`, evening: 'Evening shift', night: 'Night owl'}[C.part] || (nickDay ? `${nickDay} force` : 'Any-hour finisher');
+const partText = C?.part && (TR
+  ? `İşlerinin %${C.share} kadarını ${{morning: 'öğleden önce', afternoon: 'öğleden sonra', evening: 'akşam', night: 'gece'}[C.part]} bitirdin.`
+  : `You finished ${C.share}% of your work ${{morning: 'before noon', afternoon: 'in the afternoon', evening: 'in the evening', night: 'at night'}[C.part]}.`);
+
+const T = TR ? {
+  page: `Jira ${D.year} özeti`, cover: `${D.name}, işte ${D.year} yılın`, coverSub: `Jira'da tamamladığın işler, ${period}`,
+  sample: 'Bu sayfadaki kişi ve sayılar örnektir.',
+  total: 'iş tamamladın', active: active === 12 ? 'Yılın on iki ayında da iş bitirdin.' : `Yılın ${active} ayında iş bitirdin.`,
+  month: topMonths.length > 1 ? `En yoğun ayların: ${months}` : `En yoğun ayın: ${months}`,
+  monthSub: topMonths.length > 1 ? `Her birinde ${maxMonth} iş tamamladın.` : `Tek ayda ${maxMonth} iş tamamladın. Bu, yılının %${share(maxMonth)} kadarı.`,
+  unit: n => n > 1 ? `Her kart yaklaşık ${n} iş.` : 'Her kart bir iş.',
+  themes: `En çok uğraştığın konu: ${D.themes[0].name}`, jobs: n => `${n} iş`,
+  day: topDays.length > 1 ? `En çok iş bitirdiğin günler: ${days}` : `En çok iş bitirdiğin gün: ${days}`,
+  streak: D.streak > 1 ? `En uzun serin ${D.streak} hafta. Bu haftaların hepsinde en az bir iş tamamladın.` : '',
+  longest: 'Yılın en uzun macerası', fastest: 'En hızlı bitirişin', topic: name => `Konu: ${name}`, fastSub: 'Açılışından kapanışına geçen süre.', character: `Çalışma karakterin: ${nick}`,
+  title: `${D.year} ünvanın`, share: 'Paylaşmaya hazır', save: 'Görseli kaydet',
+  hint: 'Düğmeler çalışmazsa bu dosyayı indirip Chrome ya da Safari ile aç.', video: 'Videoyu kaydet', left: n => `Video hazırlanıyor, ${n} sn`, failed: 'Video bu tarayıcıda kaydedilemedi. Chrome ile dene.',
+  ask: 'En yoğun ayın hangisiydi?', monthShort: topMonths.length > 1 ? `Her birinde ${maxMonth} iş tamamladın.` : `Tek ayda ${maxMonth} iş, yılının %${share(maxMonth)} kadarı.`, streakShort: `En uzun serin ${D.streak} hafta.`,
+  prev: 'Geri', next: 'İleri', alt: 'Yıl özeti paylaşım görseli',
+  c1: 'tamamlanan iş', c2: 'iş bitirilen ay', c3: topMonths.length > 1 ? 'en yoğun aylar' : 'en yoğun ay', c4: 'haftalık seri', own: `${D.name} için Jira ${D.year} özeti`
+} : {
+  page: `Jira ${D.year} recap`, cover: `${D.name}, this was your ${D.year}`, coverSub: `Work you finished in Jira, ${period}`,
+  sample: 'The person and numbers on this page are samples.',
+  total: D.total === 1 ? 'issue finished' : 'issues finished', active: active === 12 ? 'You finished work in all twelve months.' : `You finished work in ${active} ${active === 1 ? 'month' : 'months'} of the year.`,
+  month: topMonths.length > 1 ? `Your busiest months: ${months}` : `Your busiest month: ${months}`,
+  monthSub: topMonths.length > 1 ? `You finished ${maxMonth} in each.` : `You finished ${maxMonth} in that month, ${share(maxMonth)}% of your year.`,
+  unit: n => n > 1 ? `Each card is about ${n} issues.` : 'Each card is one issue.',
+  themes: `Your main subject: ${D.themes[0].name}`, jobs: n => `${n} ${n === 1 ? 'issue' : 'issues'}`,
+  day: topDays.length > 1 ? `Your most productive days: ${days}` : `Your most productive day: ${days}`,
+  streak: D.streak > 1 ? `Your longest streak was ${D.streak} weeks, with something finished in every one.` : '',
+  longest: 'Your longest adventure', fastest: 'Your fastest finish', topic: name => `Subject: ${name}`, fastSub: 'From opening to closing.', character: `Your work character: ${nick}`,
+  title: `Your ${D.year} title`, share: 'Ready to share', save: 'Save image',
+  hint: 'If the buttons do nothing, download this file and open it in Chrome or Safari.', video: 'Save video', left: n => `Making the video, ${n} s`, failed: 'This browser could not record the video. Try Chrome.',
+  ask: 'Which month was your busiest?', monthShort: topMonths.length > 1 ? `You finished ${maxMonth} in each.` : `${maxMonth} finished, ${share(maxMonth)}% of your year.`, streakShort: `Your longest streak: ${D.streak} weeks.`,
+  prev: 'Back', next: 'Next', alt: 'Year recap share image',
+  c1: D.total === 1 ? 'issue finished' : 'issues finished', c2: active === 1 ? 'month with finished work' : 'months with finished work', c3: topMonths.length > 1 ? 'busiest months' : 'busiest month', c4: 'week streak', own: `Jira ${D.year} recap for ${D.name}`
+};
+
+const unit = Math.ceil(maxMonth / 14);
+const city = labels => `<div class="city fill">${D.months.map((n, i) => `<div class="${topMonths.includes(i) ? 'top' : ''}">${labels ? `<b>${n || ''}</b>` : ''}${'<i></i>'.repeat(Math.ceil(n / unit))}${labels ? `<span>${esc(monthName(i, labels))}</span>` : ''}</div>`).join('')}</div>`;
+const narrow = innerWidth < 600;
+// En uzun işin her günü bir kare, 400 günü aşarsa kareler daha uzun bir süreyi gösterir.
+const tiles = L ? Math.min(400, Math.floor(L.minutes / 1440)) : 0;
+// Kadran bir saatlik turdur, bir saatten uzun süreler neredeyse tam tur görünür.
+const dialTurn = F ? Math.min(.96, F.minutes / 60) : 0;
+
+document.documentElement.lang = loc;
+document.title = T.page;
+const deck = document.getElementById('deck');
+deck.innerHTML = [
+  `<section class="blue"><h1>${esc(T.cover)}</h1><p>${esc(T.coverSub)}${D.sample ? `<br><small>${T.sample}</small>` : ''}</p>${city()}</section>`,
+  `<section class="pink mid"><div><div class="big" style="--n:${String(D.total).length}">${D.total}</div><h2>${T.total}</h2></div><p>${T.active}</p><div class="months">${D.months.map((n, i) => `<span class="${n ? 'on' : ''}">${esc(monthName(i, 'short'))}</span>`).join('')}</div></section>`,
+  `<section class="blue"><h2>${esc(T.month)}</h2><p>${T.monthSub} ${T.unit(unit)}</p>${city(narrow ? 'narrow' : 'short')}</section>`,
+  `<section class="sun mid"><h2>${esc(T.themes)}</h2><ul class="bars">${D.themes.map(t => `<li><div><span>${esc(t.name)}</span><span>${T.jobs(t.count)}</span></div><i style="width:${t.count / D.themes[0].count * 100}%"></i></li>`).join('')}</ul></section>`,
+  L && `<section class="pink mid"><h2>${T.longest}</h2><div class="big span">${span(L.minutes)}</div><p>${esc(T.topic(L.theme))}<br>${dateOf(L.from)} – ${dateOf(L.to)}</p><div class="days">${'<i></i>'.repeat(tiles)}</div></section>`,
+  F && `<section class="blue mid"><h2>${T.fastest}</h2><svg class="dial" viewBox="0 0 200 200" aria-hidden="true"><rect x="88" y="2" width="24" height="16" rx="4" fill="#ffe04a"/><circle cx="100" cy="108" r="84" fill="#fff"/><path d="M100 108V${108 - 70}A70 70 0 ${dialTurn > .5 ? 1 : 0} 1 ${100 + 70 * Math.sin(dialTurn * 2 * Math.PI)} ${108 - 70 * Math.cos(dialTurn * 2 * Math.PI)}Z" fill="#ffe04a"/><circle cx="100" cy="108" r="7" fill="#14122b"/></svg><div class="big span">${span(F.minutes)}</div><p>${esc(T.topic(F.theme))}<br>${T.fastSub}</p></section>`,
+  `<section class="ink"><h2>${esc(nick ? T.character : T.day)}</h2><p>${[partText, nick && `${T.day}.`, T.streak].filter(Boolean).map(esc).join(' ')}</p><div class="week fill">${D.weekdays.map((n, i) => `<div class="${topDays.includes(i) ? 'top' : ''}">${n || ''}<i style="height:${n / maxDay * 80}%"></i>${esc(dayName(i, 'short'))}</div>`).join('')}</div></section>`,
+  `<section class="pink mid"><div class="ticket"><p>${T.title}</p><h2 style="--n:${Math.max(...D.title.split(' ').map(w => w.length))}">${esc(D.title)}</h2><p>${esc(D.reason)}</p></div></section>`,
+  `<section class="sun" id="share"><h2>${T.share}</h2><img id="card" alt="${T.alt}"><div class="row"><button id="save" type="button">${T.save}</button><button id="video" type="button">${T.video}</button></div><small id="hint" role="status">${T.hint}</small></section>`
+].filter(Boolean).join('');
+
+const slides = [...deck.children], prev = document.getElementById('prev'), next = document.getElementById('next');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const current = () => Math.round(deck.scrollLeft / deck.clientWidth);
+const go = i => deck.scrollTo({left: i * deck.clientWidth, behavior: calm ? 'auto' : 'smooth'});
+const update = () => {
+  const i = current();
+  document.getElementById('pos').textContent = `${i + 1} / ${slides.length}`;
+  prev.disabled = i === 0;
+  next.disabled = i === slides.length - 1;
+};
+prev.textContent = T.prev;
+next.textContent = T.next;
+prev.addEventListener('click', () => go(current() - 1));
+next.addEventListener('click', () => go(current() + 1));
+deck.addEventListener('scroll', update);
+addEventListener('keydown', e => {
+  const step = {ArrowRight: 1, ArrowLeft: -1}[e.key];
+  if (step) { e.preventDefault(); go(Math.max(0, Math.min(slides.length - 1, current() + step))); }
+});
+update();
+
+// Video ve paylaşım görseli aynı 1080 × 1350 tuvalden çıkar. drawAt(saniye) tek bir kare çizer, görsel son karedir.
+const W = 1080, H = 1350, M = 80, INNER = W - 2 * M;
+const blue = '#2438ff', pink = '#ffb8d6', sun = '#ffe04a', ink = '#14122b', white = '#fff';
+const canvas = Object.assign(document.createElement('canvas'), {width: W, height: H}), g = canvas.getContext('2d');
+const head = size => `800 ${size}px Unbounded, "Arial Black", sans-serif`;
+const body = size => `700 ${size}px Figtree, system-ui, sans-serif`;
+const clamp = x => Math.max(0, Math.min(1, x));
+const ease = x => 1 - (1 - clamp(x)) ** 3;
+const bounce = x => 1 + 2.2 * (clamp(x) - 1) ** 3 + 1.2 * (clamp(x) - 1) ** 2;
+
+const box = (color, x, y, w, h, r = 0) => {
+  if (w <= 0 || h <= 0) return;
+  g.fillStyle = color; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill();
+};
+const text = (s, x, y, font, color, align = 'left') => { g.font = font; g.fillStyle = color; g.textAlign = align; g.fillText(s, x, y); };
+const wrap = (s, width) => s.split(' ').reduce((lines, word) => {
+  const joined = `${lines.at(-1)} ${word}`.trim();
+  if (g.measureText(joined).width <= width) lines[lines.length - 1] = joined; else lines.push(word);
+  return lines;
+}, ['']);
+const fit = (s, width, size, maxLines, font = head) => {
+  for (;; size -= 2) {
+    g.font = font(size);
+    const lines = wrap(s, width);
+    if (size < 26 || (lines.length <= maxLines && lines.every(l => g.measureText(l).width <= width))) return {lines, size};
+  }
+};
+// Satırları aşağıdan çıkarır, son satırın taban çizgisini döndürür.
+const rise = (s, y, size, maxLines, color, t, font = head, width = INNER) => {
+  const f = fit(s, width, size, maxLines, font), base = i => y + f.size * (.85 + i * 1.12);
+  f.lines.forEach((line, i) => {
+    const hidden = 1 - ease((t - i * .1) / .45);
+    g.save(); g.beginPath(); g.rect(0, base(i) - f.size * 1.12, W, f.size * 1.42); g.clip();
+    text(line, M, base(i) + hidden * f.size * 1.45, font(f.size), color);
+    g.restore();
+  });
+  return base(f.lines.length - 1);
+};
+// Ayların kart yığınları. revealAt verilirse en yoğun ay ancak o saniyede renklenir.
+const stacks = (t, base, height, {labels = false, gap = .06, revealAt = -Infinity} = {}) => {
+  const col = INNER / 12, step = Math.min(height / Math.ceil(maxMonth / unit), 58);
+  D.months.forEach((n, i) => {
+    const cards = Math.ceil(n / unit), x = M + i * col, color = topMonths.includes(i) && t > revealAt ? sun : white;
+    for (let k = 0; k < cards; k++) {
+      const p = (t - i * gap - k * .035) / .38;
+      if (p <= 0) continue;
+      const y = base - (k + 1) * step - (1 - bounce(p)) * 420;
+      box(color, x + 5, y, col - 10, step - 6, 8);
+      box('rgba(20,18,43,.33)', x + 16, y + step / 2 - 5, (col - 10) * .42, 4, 2);
+    }
+    if (!labels) return;
+    text(monthName(i, 'short'), x + col / 2, base + 42, body(28), white, 'center');
+    g.globalAlpha = clamp((t - i * gap - cards * .035 - .3) / .2);
+    if (n) text(n, x + col / 2, base - cards * step - 14, body(30), color, 'center');
+    g.globalAlpha = 1;
+  });
+};
+
+// [saniye olarak süre, zemin rengi, çizim]. PACE hareketlerin hızıdır, 1 en hızlı hali.
+const PACE = .7;
+const scenes = [
+  [5, blue, t => {
+    const y = rise(T.cover, 110, 112, 3, white, t);
+    rise(T.coverSub, y + 50, 40, 1, white, t - .35, body);
+    stacks(t - .4, H - 90, 560);
+  }],
+  [6, pink, t => {
+    text(Math.round(D.total * ease(t / 1.3)), M - 10, 560, head(Math.min(400, 1120 / String(D.total).length)), ink);
+    rise(T.total, 610, 84, 1, ink, t - .3);
+    rise(T.active, 745, 44, 1, ink, t - .6, body);
+    const w = (INNER - 50) / 6;
+    D.months.forEach((n, i) => {
+      const at = t - .8 - i * .07, p = bounce(at / .3);
+      if (at <= 0 || p <= 0) return;
+      g.save(); g.translate(M + (i % 6) * (w + 10) + w / 2, 937 + Math.floor(i / 6) * 130); g.scale(p, p);
+      box(ink, -w / 2, -57, w, 114, 16);
+      if (!n) box(pink, 5 - w / 2, -52, w - 10, 104, 12);
+      text(monthName(i, 'short'), 0, 13, body(38), n ? pink : ink, 'center');
+      g.restore();
+    });
+  }],
+  [8, blue, t => {
+    stacks(t - .2, H - 120, 700, {labels: true, gap: .11, revealAt: 2});
+    if (t < 2) { rise(T.ask, 100, 84, 2, white, t); return; }
+    const y = rise(T.month, 100, 84, 2, sun, t - 2);
+    rise(T.monthShort, y + 44, 44, 1, white, t - 2.25, body);
+  }],
+  [7, sun, t => {
+    const y = rise(T.themes, 110, 84, 4, ink, t), row = Math.min(160, (H - 170 - y) / D.themes.length);
+    D.themes.forEach((theme, i) => {
+      const p = ease((t - .5 - i * .13) / .6), top = y + 110 + i * row;
+      g.globalAlpha = clamp(p * 2);
+      text(theme.name, M, top, body(fit(theme.name, INNER - 190, 42, 1, body).size), ink);
+      text(T.jobs(theme.count), W - M, top, body(42), ink, 'right');
+      g.globalAlpha = 1;
+      box(i ? ink : blue, M, top + 18, INNER * theme.count / D.themes[0].count * p, row * .42, 12);
+    });
+  }],
+  L && [6, pink, t => {
+    const y = rise(T.longest, 110, 80, 2, ink, t);
+    const big = rise(span(Math.max(1440 * 2, L.minutes * ease(t / 1.8))), y + 40, 190, 1, ink, t - .2);
+    rise(T.topic(L.theme), big + 50, 48, 1, ink, t - .5, body);
+    rise(`${dateOf(L.from)} – ${dateOf(L.to)}`, big + 118, 40, 1, ink, t - .65, body);
+    const top = big + 220, area = H - 80 - top;
+    let cols = 10;
+    while (Math.ceil(tiles / cols) * (INNER / cols) > area) cols++;
+    const size = INNER / cols, shown = tiles * ease((t - .3) / 1.8);
+    for (let i = 0; i < shown; i++) box(i && i < tiles - 1 ? ink : blue, M + (i % cols) * size, top + Math.floor(i / cols) * size, size - 6, size - 6, size * .16);
+  }],
+  F && [6, blue, t => {
+    rise(T.fastest, 110, 80, 2, white, t);
+    const p = bounce(t / .5), r = 270, turn = dialTurn * ease((t - .5) / 1.3), dial = (radius, from, to, color) => {
+      g.fillStyle = color; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, radius, from, to); g.fill();
+    };
+    if (p > 0) {
+      g.save(); g.translate(W / 2, 600); g.scale(p, p);
+      box(sun, -40, -r - 62, 80, 50, 12);
+      dial(r, 0, 7, white);
+      dial(r - 44, -Math.PI / 2, -Math.PI / 2 + turn * 2 * Math.PI, sun);
+      for (let i = 0; i < 12; i++) { g.save(); g.rotate(i * Math.PI / 6); box(ink, -4, -r + 12, 8, 24, 4); g.restore(); }
+      g.rotate(turn * 2 * Math.PI); box(ink, -6, -r + 60, 12, r - 60, 6); dial(22, 0, 7, ink);
+      g.restore();
+    }
+    const y = rise(span(F.minutes), 930, 150, 1, sun, t - 1);
+    rise(T.topic(F.theme), y + 46, 48, 1, white, t - 1.2, body);
+    rise(T.fastSub, y + 114, 40, 1, white, t - 1.3, body);
+  }],
+  [6, ink, t => {
+    const y = rise(nick ? T.character : T.day, 110, 80, 3, white, t), w = INNER / 7, height = H - 440 - y;
+    [partText || (nick && T.day), D.streak > 1 && T.streakShort].filter(Boolean).forEach((line, i) => rise(line, y + 42 + i * 62, 44, 1, pink, t - .4 - i * .15, body));
+    D.weekdays.forEach((n, i) => {
+      const p = ease((t - .5 - i * .08) / .6), h = height * n / maxDay * p, x = M + i * w;
+      box(topDays.includes(i) ? pink : blue, x + 8, H - 140 - h, w - 16, h, 14);
+      text(dayName(i, 'short'), x + w / 2, H - 85, body(36), white, 'center');
+      if (n && p) text(Math.round(n * p), x + w / 2, H - 158 - h, body(38), white, 'center');
+    });
+  }],
+  [8, pink, t => {
+    const w = 940, inner = w - 150, x = 75 - w / 2;
+    const title = fit(D.title, inner, 120, 4), reason = fit(D.reason, inner, 44, 4, body);
+    const h = 250 + title.lines.length * title.size * 1.12 + reason.lines.length * 56, p = bounce(t / .55);
+    g.save(); g.translate(W / 2, H / 2); g.scale(p, p); g.rotate(-.045 - (1 - clamp(t / .55)) * .5);
+    box(ink, 22 - w / 2, 22 - h / 2, w, h, 34);
+    box(sun, -w / 2, -h / 2, w, h, 34);
+    for (const side of [-1, 1]) { g.fillStyle = pink; g.beginPath(); g.arc(side * w / 2, 0, 34, 0, 7); g.fill(); }
+    text(T.title, x, 100 - h / 2, body(46), ink);
+    title.lines.forEach((line, i) => {
+      const at = (t - .7 - i * .18) / .3;
+      if (at <= 0) return;
+      g.save(); g.translate(x, 140 - h / 2 + title.size * (.85 + i * 1.12)); g.scale(1.5 - ease(at) / 2, 1.5 - ease(at) / 2);
+      g.globalAlpha = clamp(at * 3);
+      text(line, 0, 0, head(title.size), ink);
+      g.restore();
+    });
+    g.globalAlpha = clamp((t - 1.6) / .4);
+    reason.lines.forEach((line, i) => text(line, x, 205 - h / 2 + title.lines.length * title.size * 1.12 + i * 56, body(reason.size), ink));
+    g.restore();
+  }],
+  [6, blue, t => {
+    rise(T.own, 70, 40, 1, white, t, body, INNER - (D.sample ? 200 : 0));
+    rise(D.title, 160, 104, 3, sun, t - .1);
+    stacks(t - .2, 900, 290);
+    D.months.forEach((_, i) => text(monthName(i, 'short'), M + (i + .5) * INNER / 12, 942, body(27), white, 'center'));
+    const peak = topMonths.length > 2 ? topMonths.length : topMonths.map(m => cap(monthName(m, topMonths.length > 1 ? 'short' : 'long'))).join(', ');
+    g.save(); g.translate(0, (1 - ease((t - .3) / .5)) * 400);
+    box(pink, 0, 985, W, H - 985);
+    [[D.total, T.c1], [peak, T.c3], [active, T.c2], [D.streak, T.c4]].forEach(([value, label], i) => {
+      const x = M + (i % 2) * 460, y = 1090 + Math.floor(i / 2) * 140;
+      text(value, x, y, head(fit(String(value), i % 2 ? 460 : 430, 78, 1).size), ink);
+      text(label, x, y + 44, body(32), ink);
+    });
+    g.restore();
+  }]
+].filter(Boolean);
+const duration = scenes.reduce((sum, [length]) => sum + length, 0);
+const drawAt = time => {
+  let i = 0, start = 0;
+  while (i < scenes.length - 1 && time >= start + scenes[i][0]) start += scenes[i++][0];
+  const t = time - start, slide = i ? ease(t / .6) : 1;
+  const paint = ([, color, draw], at) => { box(color, 0, 0, W, H); draw(at * PACE); };
+  if (slide < 1) paint(scenes[i - 1], scenes[i - 1][0]);
+  g.save(); g.translate(0, (1 - slide) * H); g.beginPath(); g.rect(0, 0, W, H); g.clip();
+  paint(scenes[i], Math.max(0, i ? t - .3 : t));
+  g.restore();
+  if (D.sample) { box(ink, W - 250, 24, 226, 56, 28); text(TR ? 'Örnek veri' : 'Sample data', W - 137, 62, body(32), white, 'center'); }
+};
+const drawCard = () => { drawAt(duration); document.getElementById('card').src = canvas.toDataURL('image/png'); };
+drawCard();
+const ready = Promise.all([document.fonts.load(head(80), 'Aığş'), document.fonts.load(body(30), 'Aığş')]).then(drawCard, () => {});
+window.recap = {drawAt, duration, canvas, ready}; // scripts/video.py kullanır
+
+const save = async (blob, filename) => {
+  const downloads = window.claude?.use ? await claude.use('downloads') : null;
+  if (downloads) return downloads.save({filename, data: blob}).catch(() => {});
+  const url = URL.createObjectURL(blob);
+  Object.assign(document.createElement('a'), {href: url, download: filename}).click();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+};
+const saveButton = document.getElementById('save'), videoButton = document.getElementById('video'), hint = document.getElementById('hint');
+saveButton.addEventListener('click', () => { drawAt(duration); canvas.toBlob(blob => save(blob, `jira-${D.year}.png`)); });
+
+// Videoyu gerçek zamanlı kaydeder. Sekme arkaya geçerse kayıt duraklar.
+const record = () => new Promise((resolve, reject) => {
+  const type = ['video/mp4;codecs=avc1.640028', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find(t => window.MediaRecorder?.isTypeSupported(t));
+  if (!type) return reject(new Error('MediaRecorder yok'));
+  drawAt(0);
+  const stream = canvas.captureStream(30), recorder = new MediaRecorder(stream, {mimeType: type, videoBitsPerSecond: 10e6}), chunks = [];
+  let time = 0, last = performance.now();
+  recorder.ondataavailable = e => chunks.push(e.data);
+  recorder.onerror = e => reject(e.error);
+  recorder.onstop = () => { stream.getTracks().forEach(t => t.stop()); resolve(new Blob(chunks, {type: type.split(';')[0]})); };
+  const onVisibility = () => { if (document.hidden) recorder.pause(); else { last = performance.now(); recorder.resume(); } };
+  const frame = now => {
+    if (!document.hidden) { time += Math.max(0, now - last) / 1000; }
+    last = now;
+    drawAt(Math.min(time, duration));
+    videoButton.textContent = T.left(Math.max(0, Math.ceil(duration - time)));
+    if (time < duration + .2) return requestAnimationFrame(frame);
+    document.removeEventListener('visibilitychange', onVisibility);
+    recorder.stop();
+  };
+  document.addEventListener('visibilitychange', onVisibility);
+  recorder.start();
+  requestAnimationFrame(frame);
+});
+videoButton.addEventListener('click', async () => {
+  saveButton.disabled = videoButton.disabled = true;
+  try {
+    await ready;
+    const blob = await record();
+    await save(blob, `jira-${D.year}.${blob.type.endsWith('mp4') ? 'mp4' : 'webm'}`);
+  } catch { hint.textContent = T.failed; }
+  drawCard();
+  videoButton.textContent = T.video;
+  saveButton.disabled = videoButton.disabled = false;
+});
+}
+</script></body></html>

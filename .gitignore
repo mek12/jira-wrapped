@@ -1,0 +1,12 @@
+# Kişisel Jira verisi ve üretilen özetler depoya girmesin
+isler.tsv
+profil.json
+/*.html
+/*.mp4
+/*.webm
+/*.png
+!jira-yil-ozeti/examples/isler.tsv
+!jira-yil-ozeti/examples/profil.json
+
+__pycache__/
+.DS_Store
